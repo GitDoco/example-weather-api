@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360">
+  <title>Example Weather API</title>
+  <desc>Current conditions, forecasts and alerts for any city.</desc>
+  <style>
+    svg { --top:#b1d5fc; --mid:#d6deff; --end:#ffd2b6; --ink:#182340; --muted:#343c68; --accent:#57377e; --glow:#ffae63; --disc:#ffe69a; --cloud:#fff5ef; --shade:#abafd9; --back:#c3bde8; }
+    .night { display:none; }
+    @media (prefers-color-scheme:dark) {
+      svg { --top:#161934; --mid:#30245e; --end:#78495e; --ink:#fff6f0; --muted:#e9dbf8; --accent:#ffbdab; --glow:#9d90ff; --disc:#ffe2b2; --cloud:#a29ad9; --shade:#41386d; --back:#62588f; }
+      .day { display:none; }
+      .night { display:inline; }
+    }
+    text { font-family:system-ui,sans-serif; }
+    .title { fill:var(--ink); font-size:62px; font-weight:750; letter-spacing:-1.8px; }
+    .tagline { fill:var(--muted); font-size:26px; }
+    .kicker { fill:var(--accent); font-size:17px; font-weight:750; letter-spacing:3.5px; }
+  </style>
+  <defs>
+    <clipPath id="frame"><rect width="1280" height="360" rx="24"/></clipPath>
+    <linearGradient id="sky" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="var(--top)"/><stop offset=".61" stop-color="var(--mid)"/><stop offset="1" stop-color="var(--end)"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="var(--glow)" stop-opacity=".62"/><stop offset="1" stop-color="var(--glow)" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cloud" x2="0" y2="1">
+      <stop stop-color="var(--cloud)"/><stop offset="1" stop-color="var(--shade)"/>
+    </linearGradient>
+    <filter id="shadow" x="-.15" y="-.25" width="1.3" height="1.6">
+      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#18142e" flood-opacity=".28"/>
+    </filter>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1280" height="360" fill="url(#sky)"/>
+    <ellipse cx="985" cy="134" rx="218" ry="169" fill="url(#glow)"/>
+    <g class="night" fill="#fff0da">
+      <path d="M830 67l2 7 7 2-7 2-2 7-2-7-7-2 7-2zM1121 75l2 8 8 2-8 2-2 8-2-8-8-2 8-2zM1164 155l1.5 5.5 5.5 1.5-5.5 1.5-1.5 5.5-1.5-5.5-5.5-1.5 5.5-1.5z"/>
+      <g opacity=".67">
+        <circle cx="777" cy="112" r="2"/><circle cx="892" cy="38" r="2.4"/><circle cx="1053" cy="41" r="2"/><circle cx="1197" cy="109" r="2.5"/>
+        <circle cx="845" cy="135" r="1.6"/><circle cx="1208" cy="49" r="1.7"/><circle cx="1076" cy="112" r="2"/><circle cx="738" cy="78" r="1.5"/>
+      </g>
+    </g>
+    <g class="day" fill="none" stroke="var(--disc)" stroke-width="2">
+      <circle cx="985" cy="131" r="80"/><circle cx="985" cy="131" r="98" opacity=".55"/>
+    </g>
+    <circle class="day" cx="985" cy="131" r="63" fill="var(--disc)"/>
+    <path class="night" d="M1013 73a63 63 0 1 0 35 92 57 57 0 0 1-35-92Z" fill="var(--disc)" filter="url(#shadow)"/>
+    <path d="M773 263c18-31 54-46 86-34 12-31 47-50 81-39 27 8 43 29 46 52 27-24 58-14 70 8 27-11 45-5 61 13z" fill="var(--back)" opacity=".8"/>
+    <path d="M833 271c12-30 42-48 74-42 12-33 46-57 84-50 22 4 42 18 51 37 29-12 58 0 69 24 44-12 79 7 92 41H853c-14 0-20-4-20-10z" fill="url(#cloud)" filter="url(#shadow)"/>
+    <path d="M1060 306c17-30 51-38 82-29 11-31 47-47 82-36 12-15 32-22 56-21v104h-220z" fill="url(#cloud)" opacity=".86"/>
+    <path d="M671 360c137-38 218-46 300-33 121 19 227 6 309-22v55z" fill="var(--shade)" opacity=".6"/>
+    <path d="M67 106h26" stroke="var(--accent)" stroke-width="2"/>
+    <text class="kicker" x="108" y="112">WEATHER DATA</text>
+    <text class="title" x="64" y="185">Example Weather API</text>
+    <text class="tagline" x="67" y="237">Current conditions, forecasts and alerts for any city.</text>
+  </g>
+  <rect x="1" y="1" width="1278" height="358" rx="23" fill="none" stroke="var(--cloud)" stroke-opacity=".25" stroke-width="2"/>
+</svg>
